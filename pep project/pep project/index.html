@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Railway Reservation System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#1e3c72;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    margin-top:10px;
+}
+
+nav a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero{
+    height:400px;
+    background:url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.6);
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.hero-content h1{
+    font-size:45px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    background:orange;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    margin-top:15px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:40px 0;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+.success{
+    background:#d4edda;
+    color:#155724;
+    padding:15px;
+    display:none;
+}
+
+footer{
+    background:#1e3c72;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Smart Railway Reservation System</h1>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Booking</a>
+<a href="#">Services</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Book Your Train Tickets Online</h1>
+
+<p>Fast, Easy & Secure Railway Reservation</p>
+
+<button class="btn">Book Now</button>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<div class="card">
+
+<h2>Book Ticket</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<input type="number" id="age" placeholder="Enter Age">
+
+<select id="train">
+<option>Rajdhani Express</option>
+<option>Shatabdi Express</option>
+<option>Duronto Express</option>
+</select>
+
+<input type="date" id="date">
+
+<button class="btn" onclick="bookTicket()">Confirm Booking</button>
+
+<div class="success" id="successMessage">
+
+Ticket Booked Successfully!  
+Your PNR Number: <span id="pnr"></span>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Smart Railway Reservation System</p>
+
+</footer>
+
+<script>
+
+function bookTicket(){
+
+    let name=document.getElementById('name').value;
+    let age=document.getElementById('age').value;
+    let date=document.getElementById('date').value;
+
+    if(name=='' || age=='' || date==''){
+
+        alert('Please Fill All Details');
+        return;
+    }
+
+    let pnr=Math.floor(Math.random()*900000);
+
+    document.getElementById('pnr').innerHTML=pnr;
+
+    document.getElementById('successMessage').style.display='block';
+}
+
+</script>
+
+</body>
+</html>
